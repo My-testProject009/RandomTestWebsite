@@ -10,7 +10,7 @@ btn.addEventListener("click", () => {
         count.textContent = "GG 100 Clicks!!"
     } else {
         if (N===10) {count.textContent = "10 clicks!"}
-        else{if(N===50) {link.style.display = "block"}
+        else{if(N===50) {link.style.display = "block";count.textContent=50;}
              else{count.textContent = N;}
        
     }

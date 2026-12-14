@@ -11,8 +11,29 @@
             <p>Page 2222222222</p>
             <p><br><br><br></p>
             <a href="index.html">Back to page 1</a>
+            <button id="Btt" onclick="Reveal()">Clicks <b id="N1">0</b></button>
+            <p id="Password"></p>
             <p><br><br><br><br></p>
             <img src="POO.png" alt="Made by arka(dibuat oleh arka)" width="1005" height="1005">
+            <script>
+                let Count = 0;
+                const pass = "Triple Sushi";
+                const Password = document.getElementById("Password")
+
+                function Reveal() {
+                    Count++;
+                    N1.textContent = Count;
+                    if (Count % 5 === 0) {
+                        const Letters = Count/5;
+                        if(Letters <= pass.length) {
+                            const Open = pass.slice(0,Letters).split("").join("-");
+                            const Lines = "_".repeat(pass.length-Letters);
+
+                            Password.textContent = "Password for page 1: "+Open+Lines
+                        }
+                    }
+                }
+            </script>
         </main>
     </body>
 </html>

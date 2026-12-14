@@ -3,6 +3,11 @@ const count = document.getElementById("count");
 const link = document.getElementById("Page3");
 link.style.display = "none";
 let N = 0;
+const Check = document.getElementById("Check")
+const UserResult = document.getElementById("passwordResult")
+const A = "Triple Sushi"
+const ErrorMsg = document.getElementById("ErrorMessage")
+ErrorMsg.style.display="none"
 
 btn.addEventListener("click", () => {
     N++;
@@ -16,3 +21,12 @@ btn.addEventListener("click", () => {
     }
 }
 });
+
+Check.addEventListener("click", () => {
+    if(UserResult.value.trim()===A) {
+        window.location.href="Page4.html"
+    }
+    else{
+        ErrorMsg.style.display="block"
+    }
+})

@@ -24,7 +24,7 @@ btn.addEventListener("click", () => {
 
 Check.addEventListener("click", () => {
     if(UserResult.value.trim()===A) {
-        window.location.href="Page4.html"
+        window.location.href="Scripts/HTML/Page4.html"
     }
     else{
         ErrorMsg.style.display="block"

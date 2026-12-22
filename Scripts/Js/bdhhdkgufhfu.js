@@ -1,4 +1,4 @@
-const btn = document.getElementById("Btn");
+/*const btn = document.getElementById("Btn");
 const count = document.getElementById("count");
 const link = document.getElementById("Page3");
 link.style.display = "none";
@@ -29,4 +29,97 @@ Check.addEventListener("click", () => {
     else{
         ErrorMsg.style.display="block"
     }
-})
+})*/
+const btn = document.getElementById("Btn");
+const count = document.getElementById("count");
+const link = document.getElementById("Page3");
+link.style.display = "none";
+let N = 0;
+
+const Check = document.getElementById("Check");
+const UserResult = document.getElementById("passwordResult");
+const ErrorMsg = document.getElementById("ErrorMessage");
+const AchievementList = document.getElementById("AchievementList");
+ErrorMsg.style.display = "none";
+
+// 1. Buat atau ambil UID unik untuk pemain ini
+let userUID = localStorage.getItem("arka_user_uid");
+if (!userUID) {
+  userUID = "UID-" + crypto.randomUUID();
+  localStorage.setItem("arka_user_uid", userUID);
+}
+
+// 2. Muat achievement tersimpan dari server saat halaman dibuka
+async function muatAchievement() {
+  try {
+    const res = await fetch(`/api/achievement?uid=${encodeURIComponent(userUID)}`);
+    const data = await res.json();
+
+    if (data.badges && data.badges.length > 0 && AchievementList) {
+      let html = `🏆 Badges (${userUID.slice(0, 8)}): ${data.badges.join(", ")}`;
+      
+      // Jika sudah pernah membuka PAGE4_EXPLORER, munculkan jalan pintas ke Page 4
+      if (data.badges.includes("PAGE4_EXPLORER")) {
+        html += ` | <a href="Scripts/HTML/Page4.html">Masuk ke Page 4</a>`;
+      }
+      AchievementList.innerHTML = html;
+    }
+  } catch (err) {
+    console.error("Gagal memuat achievement:", err);
+  }
+}
+
+// Fitur tombol Clicks (tetap sama)
+btn.addEventListener("click", () => {
+  N++;
+  if (N === 100) {
+    count.textContent = "GG 100 Clicks!!";
+  } else {
+    if (N === 10) {
+      count.textContent = "10 clicks!";
+    } else if (N === 50) {
+      link.style.display = "block";
+      count.textContent = N;
+    } else {
+      count.textContent = N;
+    }
+  }
+});
+
+// 3. Cek password ke server saat tombol "Check password" diklik
+Check.addEventListener("click", async () => {
+  const inputPass = UserResult.value.trim();
+
+  const res = await fetch("/api/achievement", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      uid: userUID,
+      password: inputPass
+    })
+  });
+
+  const hasil = await res.json();
+
+  if (hasil.unlocked) {
+    ErrorMsg.style.display = "none";
+    await muatAchievement(); // Simpan & tampilkan badge sebelum pindah halaman
+
+    // Jika password yang dimasukkan adalah pembuka Page 4, arahkan ke Page4.html
+    if (hasil.badge === "LOST_PAGE_FOUNDER_:_PAGE4!") {
+      window.location.href = "../HTML/Page4.html";
+    } else {
+      if(hasil.badge === "MEMORIES_OF_HAPPINESS") {
+        alert(`Secret Badge Unlocked: ${hasil.badge}!`);
+        window.location.href="../HTML/Page5.html";}
+        else{alert(`Secret Badge Unlocked: ${hasil.badge}!`);
+        window.location.href="../HTML/Troll.html";
+    }
+    }
+  } else {
+    ErrorMsg.style.display = "block";
+  }
+});
+
+// Jalankan otomatis saat halaman selesai dimuat
+window.addEventListener("DOMContentLoaded", muatAchievement);

@@ -26,10 +26,10 @@
                     if (Count % 5 === 0) {
                         const Letters = Count/5;
                         if(Letters <= pass.length) {
-                            const Open = pass.slice(0,Letters).split("").join("-");
+                            const DashSeperator = pass.slice(0,Letters).split("").join("-");
                             const Lines = "_".repeat(pass.length-Letters);
 
-                            Password.textContent = "Password for page 1: "+Open+Lines
+                            Password.textContent = "Password for page 1: "+DashSeperator+Lines
                         }
                     }
                 }

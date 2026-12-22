@@ -57,11 +57,17 @@ async function muatAchievement() {
 
     if (data.badges && data.badges.length > 0 && AchievementList) {
       let html = `🏆 Badges (${userUID.slice(0, 8)}): ${data.badges.join(", ")}`;
-      
-      // Jika sudah pernah membuka PAGE4_EXPLORER, munculkan jalan pintas ke Page 4
+
+      // Munculkan link ke Page 4 hanya jika punya badge LOST_PAGE_FOUNDER_:_PAGE4!
       if (data.badges.includes("LOST_PAGE_FOUNDER_:_PAGE4!")) {
         html += ` | <a href="Scripts/HTML/Page4.html">Masuk ke Page 4</a>`;
       }
+
+      // Munculkan link ke Troll.html hanya jika punya badge BRUH!!!
+      if (data.badges.includes("BRUH!!!")) {
+        html += ` | <a href="Scripts/HTML/Troll.html">Masuk ke Troll Page</a>`;
+      }
+
       AchievementList.innerHTML = html;
     }
   } catch (err) {
@@ -69,7 +75,7 @@ async function muatAchievement() {
   }
 }
 
-// Fitur tombol Clicks (tetap sama)
+// 3. Fitur tombol Clicks (membuka Page 3 di klik ke-50)
 btn.addEventListener("click", () => {
   N++;
   if (N === 100) {
@@ -86,37 +92,42 @@ btn.addEventListener("click", () => {
   }
 });
 
-// 3. Cek password ke server saat tombol "Check password" diklik
+// 4. Cek password ke server saat tombol "Check password" diklik
 Check.addEventListener("click", async () => {
   const inputPass = UserResult.value.trim();
 
-  const res = await fetch("/api/achievement", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      uid: userUID,
-      password: inputPass
-    })
-  });
+  try {
+    const res = await fetch("/api/achievement", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        uid: userUID,
+        password: inputPass
+      })
+    });
 
-  const hasil = await res.json();
+    const hasil = await res.json();
 
-  if (hasil.unlocked) {
-    ErrorMsg.style.display = "none";
-    await muatAchievement(); // Simpan & tampilkan badge sebelum pindah halaman
+    if (hasil.unlocked) {
+      ErrorMsg.style.display = "none";
+      await muatAchievement();
 
-    // Jika password yang dimasukkan adalah pembuka Page 4, arahkan ke Page4.html
-    if (hasil.badge === "LOST_PAGE_FOUNDER_:_PAGE4!") {
-      window.location.href = "Scripts/HTML/Page4.html";
-    } else {
-      if(hasil.badge === "MEMORIES_OF_HAPPINESS") {
+      if (hasil.badge === "LOST_PAGE_FOUNDER_:_PAGE4!") {
+        window.location.href = "Scripts/HTML/Page4.html";
+      } else if (hasil.badge === "MEMORIES_OF_HAPPINESS") {
         alert(`Secret Badge Unlocked: ${hasil.badge}!`);
-        window.location.href="Scripts/HTML/Page5.html";}
-        else{alert(`Secret Badge Unlocked: ${hasil.badge}!`);
-        window.location.href="Scripts/HTML/Troll.html";
+        window.location.href = "Scripts/HTML/Page5.html";
+      } else if (hasil.badge === "BRUH!!!") {
+        alert(`Secret Badge Unlocked: ${hasil.badge}!`);
+        window.location.href = "Scripts/HTML/Troll.html";
+      } else {
+        alert(`Secret Badge Unlocked: ${hasil.badge}!`);
+      }
+    } else {
+      ErrorMsg.style.display = "block";
     }
-    }
-  } else {
+  } catch (err) {
+    console.error("Gagal mengecek password:", err);
     ErrorMsg.style.display = "block";
   }
 });

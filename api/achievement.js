@@ -28,7 +28,7 @@ module.exports = async function handler(req, res) {
   }
 
   if (req.method === "POST") {
-    const { uid, password } = req.body || {};
+    const { uid, password } = JSON.parse(req.body || {});
 
     const DAFTAR_BADGE = {
       "Triple Sushi": "LOST_PAGE_FOUNDER_:_PAGE4!",

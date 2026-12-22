@@ -59,7 +59,7 @@ async function muatAchievement() {
       let html = `🏆 Badges (${userUID.slice(0, 8)}): ${data.badges.join(", ")}`;
       
       // Jika sudah pernah membuka PAGE4_EXPLORER, munculkan jalan pintas ke Page 4
-      if (data.badges.includes("PAGE4_EXPLORER")) {
+      if (data.badges.includes("LOST_PAGE_FOUNDER_:_PAGE4!")) {
         html += ` | <a href="Scripts/HTML/Page4.html">Masuk ke Page 4</a>`;
       }
       AchievementList.innerHTML = html;
@@ -107,13 +107,13 @@ Check.addEventListener("click", async () => {
 
     // Jika password yang dimasukkan adalah pembuka Page 4, arahkan ke Page4.html
     if (hasil.badge === "LOST_PAGE_FOUNDER_:_PAGE4!") {
-      window.location.href = "../HTML/Page4.html";
+      window.location.href = "Scripts/HTML/Page4.html";
     } else {
       if(hasil.badge === "MEMORIES_OF_HAPPINESS") {
         alert(`Secret Badge Unlocked: ${hasil.badge}!`);
-        window.location.href="../HTML/Page5.html";}
+        window.location.href="Scripts/HTML/Page5.html";}
         else{alert(`Secret Badge Unlocked: ${hasil.badge}!`);
-        window.location.href="../HTML/Troll.html";
+        window.location.href="Scripts/HTML/Troll.html";
     }
     }
   } else {
